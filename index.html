@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Μενιές | Μεζεδοπωλείο στο Ροδωπού</title>
+    <meta name="description" content="Η αυθεντική γεύση της Κρήτης, στον δρόμο για την αρχαία Δίκτυννα.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        olive: '#556b2f',
+                        'olive-light': '#6b8e23',
+                        stone: '#8b8c89',
+                        'sea-blue': '#1e3f66',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50 flex flex-col min-h-screen">
+
+    <!-- Header / Nav -->
+    <header class="fixed w-full bg-white/95 backdrop-blur-sm z-50 transition-all duration-300" id="header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0">
+                    <a href="#" class="font-serif text-3xl font-bold text-olive">Μενιές</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#history" class="text-gray-700 hover:text-olive transition-colors font-medium">Ιστορία</a>
+                    <a href="#menu" class="text-gray-700 hover:text-olive transition-colors font-medium">Μενού</a>
+                    <a href="#location" class="text-gray-700 hover:text-olive transition-colors font-medium">Τοποθεσία</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-olive focus:outline-none p-2" aria-label="Toggle Menu">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-2 sm:px-6">
+                <a href="#history" class="block px-3 py-3 text-lg font-medium text-gray-700 hover:text-olive hover:bg-gray-50 rounded-md transition-colors">Ιστορία</a>
+                <a href="#menu" class="block px-3 py-3 text-lg font-medium text-gray-700 hover:text-olive hover:bg-gray-50 rounded-md transition-colors">Μενού</a>
+                <a href="#location" class="block px-3 py-3 text-lg font-medium text-gray-700 hover:text-olive hover:bg-gray-50 rounded-md transition-colors">Τοποθεσία</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center pt-20">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0 bg-stone-900">
+            <img src="https://images.unsplash.com/photo-1574044996919-4cb3ced1f34a?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-60" alt="Crete Beach at Rodopou">
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <h1 class="font-serif text-5xl md:text-7xl text-white font-bold mb-6 tracking-wide drop-shadow-lg">Μενιές | Μεζεδοπωλείο στο Ροδωπού</h1>
+            <p class="text-xl md:text-2xl text-gray-100 mb-12 font-light max-w-2xl mx-auto drop-shadow-md">Η αυθεντική γεύση της Κρήτης, στον δρόμο για την αρχαία Δίκτυννα.</p>
+            <a href="#location" class="inline-block bg-olive hover:bg-olive-light text-white font-medium py-4 px-10 rounded-full transition-all duration-300 transform hover:scale-105 hover:shadow-xl shadow-lg text-lg ring-2 ring-olive/50 ring-offset-2 ring-offset-transparent">
+                Βρείτε μας στον Χάρτη
+            </a>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section id="history" class="py-24 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center gap-16">
+                <div class="w-full md:w-1/2 space-y-8">
+                    <h2 class="font-serif text-4xl md:text-5xl text-gray-900 font-bold leading-tight">Εκεί που η Ιστορία συναντά την <span class="text-olive block mt-2">Παράδοση.</span></h2>
+                    <p class="text-lg text-gray-600 leading-relaxed font-light">
+                        Το ταξίδι προς την απομονωμένη, μαγευτική παραλία των Μενιών και το ιερό της Δίκτυννας είναι μια εμπειρία ζωής. Στο χωριό Ροδωπού, στην πύλη αυτής της άγριας ομορφιάς, το μεζεδοπωλείο Μενιές σας περιμένει.
+                    </p>
+                    <p class="text-lg text-gray-600 leading-relaxed font-light">
+                        Σερβίρουμε αυθεντικούς κρητικούς μεζέδες, φτιαγμένους με μεράκι, ντόπιο ελαιόλαδο και αγνά υλικά του τόπου μας. Η ιδανική στάση πριν ή μετά την εξόρμησή σας.
+                    </p>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1544025162-811c754094be?q=80&w=2069&auto=format&fit=crop" alt="Traditional Greek Food" class="w-full h-[500px] md:h-[600px] object-cover transition-transform duration-700 hover:scale-105">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Teaser Section -->
+    <section id="menu" class="py-24 md:py-32 bg-gray-50 border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-6">
+                <h2 class="font-serif text-4xl md:text-5xl text-gray-900 font-bold">Γεύσεις από τον Τόπο μας</h2>
+                <div class="w-24 h-1 bg-olive mx-auto rounded-full"></div>
+                <p class="text-lg text-gray-600 leading-relaxed font-light">
+                    Από τα εκλεκτά ντόπια τυριά και τα απάκια, μέχρι τα παραδοσιακά μαγειρευτά και τα κρέατα της περιοχής. Συνοδέψτε το γεύμα σας με εξαιρετικό κρητικό κρασί ή παγωμένη τσικουδιά.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Dish 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group">
+                    <div class="overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1621510492476-6ee1efea2048?q=80&w=2070&auto=format&fit=crop" alt="Local Cheese" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-2xl font-bold mb-3 text-gray-900 group-hover:text-olive transition-colors">Ντόπια Τυριά</h3>
+                        <p class="text-gray-600 font-light">Επιλεγμένα τυριά από ντόπιους παραγωγούς του νομού.</p>
+                    </div>
+                </div>
+                <!-- Dish 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group">
+                    <div class="overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1543362906-acfc16c67564?q=80&w=2065&auto=format&fit=crop" alt="Traditional Meze" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-2xl font-bold mb-3 text-gray-900 group-hover:text-olive transition-colors">Παραδοσιακοί Μεζέδες</h3>
+                        <p class="text-gray-600 font-light">Κλασικές συνταγές, φτιαγμένες όπως παλιά με αγνό ελαιόλαδο.</p>
+                    </div>
+                </div>
+                <!-- Dish 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group">
+                    <div class="overflow-hidden h-72">
+                        <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=2026&auto=format&fit=crop" alt="Meat dish" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-2xl font-bold mb-3 text-gray-900 group-hover:text-olive transition-colors">Ντόπια Κρέατα</h3>
+                        <p class="text-gray-600 font-light">Εκλεκτά κρέατα ψημένα με μεράκι και αυθεντική γεύση.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Location Section -->
+    <section id="location" class="py-24 md:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="w-full lg:w-5/12 space-y-10">
+                    <div>
+                        <h2 class="font-serif text-4xl md:text-5xl text-gray-900 font-bold mb-6">Ελάτε να μας βρείτε</h2>
+                        <div class="w-24 h-1 bg-sea-blue rounded-full mb-8"></div>
+                        <p class="text-xl text-gray-700 font-medium leading-relaxed">Βρισκόμαστε στο κέντρο του χωριού Ροδωπού, Χανιά. Ανοιχτά καθημερινά.</p>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-5">
+                            <div class="w-14 h-14 rounded-full bg-olive/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-olive text-2xl"></i>
+                            </div>
+                            <div class="pt-1">
+                                <h4 class="font-bold text-gray-900 text-lg">Διεύθυνση</h4>
+                                <p class="text-gray-600 mt-1">Ροδωπού Κισσάμου, Χανιά, Κρήτη</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-5">
+                            <div class="w-14 h-14 rounded-full bg-olive/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-olive text-2xl"></i>
+                            </div>
+                            <div class="pt-1">
+                                <h4 class="font-bold text-gray-900 text-lg">Τηλέφωνο</h4>
+                                <p class="text-gray-600 mt-1">+30 28210 00000</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-5">
+                            <div class="w-14 h-14 rounded-full bg-olive/10 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-olive text-2xl"></i>
+                            </div>
+                            <div class="pt-1">
+                                <h4 class="font-bold text-gray-900 text-lg">Ωράριο Λειτουργίας</h4>
+                                <p class="text-gray-600 mt-1">Δευτέρα - Κυριακή: 12:00 μ.μ. - 12:00 π.μ.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="w-full lg:w-7/12">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl border border-gray-100 h-[450px] relative">
+                        <!-- Google Maps iframe placeholder focusing on Rodopou, Crete -->
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2798.544525895089!2d23.7516801!3d35.5414231!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x149cfa3d5f308a3b%3A0x400bd2ce2b988f0!2z4qK_4qK04qK_4qKw4qK_4qKc4qKz4qKk!5e0!3m2!1sel!2sgr!4v1714136978553!5m2!1sel!2sgr" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Ροδωπού Χάρτης"
+                            aria-label="Τοποθεσία του Μεζεδοπωλείου Μενιές στο Ροδωπού">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="text-center md:text-left">
+                    <a href="#" class="font-serif text-3xl font-bold text-white tracking-wide">Μενιές</a>
+                    <p class="text-gray-400 mt-3 font-light text-lg">Μεζεδοπωλείο στο Ροδωπού Χανίων</p>
+                </div>
+                
+                <div class="flex space-x-5">
+                    <a href="#" class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center hover:bg-olive transition-colors text-xl">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center hover:bg-olive transition-colors text-xl">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center hover:bg-olive transition-colors text-xl">
+                        <i class="fab fa-tripadvisor"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500 font-light">
+                <p>&copy; 2026 Μενιές Μεζεδοπωλείο. Με την επιφύλαξη παντός δικαιώματος.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Όροι Χρήσης</a>
+                    <a href="#" class="hover:text-white transition-colors">Πολιτική Απορρήτου</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu & Sticky Header -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btn = document.getElementById('mobile-menu-button');
+            const menu = document.getElementById('mobile-menu');
+            const header = document.getElementById('header');
+            const menuLinks = menu.querySelectorAll('a');
+
+            // Toggle mobile menu
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+                const icon = btn.querySelector('i');
+                if(menu.classList.contains('hidden')) {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                } else {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                }
+            });
+
+            // Close mobile menu when a link is clicked
+            menuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                    const icon = btn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+
+            // Sticky header shadow change on scroll
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 10) {
+                    header.classList.add('shadow-sm');
+                    header.classList.replace('bg-white/95', 'bg-white');
+                } else {
+                    header.classList.remove('shadow-sm');
+                    header.classList.replace('bg-white', 'bg-white/95');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
