@@ -38,60 +38,162 @@
         html {
             scroll-behavior: smooth;
         }
+        
+        /* Interactive Nav Link Underline */
+        .nav-link {
+            position: relative;
+            padding-bottom: 2px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: #556b2f;
+            transition: width 0.3s ease-out;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .nav-link.active {
+            color: #556b2f;
+        }
+
+        /* Scroll Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Back to top button visibility */
+        .show-btn {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
     </style>
 </head>
 <body class="font-sans text-gray-800 bg-gray-50 flex flex-col min-h-screen">
 
-    <!-- Header / Nav -->
-    <header class="fixed w-full bg-white/95 backdrop-blur-sm z-50 transition-all duration-300" id="header">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <div class="flex-shrink-0">
-                    <a href="#" class="font-serif text-3xl font-bold text-olive">Μενιές</a>
+    <!-- Header Section (Top Bar & Main Nav) -->
+    <div class="fixed w-full z-50 transition-all duration-300" id="header-wrapper">
+        <!-- Top Bar -->
+        <div class="bg-gray-900 text-white text-xs md:text-sm py-2 px-4">
+            <div class="max-w-7xl mx-auto flex justify-between items-center sm:px-6 lg:px-8">
+                <div class="flex space-x-6">
+                    <a href="tel:+302821000000" class="flex items-center gap-2 hover:text-olive-light transition-colors"><i class="fas fa-phone"></i> +30 28210 00000</a>
+                    <a href="mailto:info@menies.gr" class="hidden md:flex items-center gap-2 hover:text-olive-light transition-colors"><i class="fas fa-envelope"></i> info@menies.gr</a>
                 </div>
-                <div class="hidden md:flex space-x-8">
-                    <a href="#history" class="text-gray-700 hover:text-olive transition-colors font-medium">Ιστορία</a>
-                    <a href="#menu" class="text-gray-700 hover:text-olive transition-colors font-medium">Μενού</a>
-                    <a href="#location" class="text-gray-700 hover:text-olive transition-colors font-medium">Τοποθεσία</a>
-                </div>
-                <!-- Mobile menu button -->
-                <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-button" class="text-gray-700 hover:text-olive focus:outline-none p-2" aria-label="Toggle Menu">
-                        <i class="fas fa-bars text-2xl"></i>
+                <div class="flex space-x-6 items-center">
+                    <div class="flex space-x-4 border-r border-gray-600 pr-4">
+                        <a href="#" class="hover:text-olive-light transition-colors"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="hover:text-olive-light transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="hover:text-olive-light transition-colors"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                    <!-- Share Page -->
+                    <button class="hover:text-olive-light transition-colors flex items-center gap-2" onclick="navigator.clipboard.writeText(window.location.href); alert('Ο σύνδεσμος αντιγράφηκε!');">
+                        <i class="fas fa-share-alt"></i> <span class="hidden sm:inline">Κοινοποίηση</span>
                     </button>
                 </div>
             </div>
         </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 shadow-lg absolute w-full">
-            <div class="px-4 pt-2 pb-6 space-y-2 sm:px-6">
-                <a href="#history" class="block px-3 py-3 text-lg font-medium text-gray-700 hover:text-olive hover:bg-gray-50 rounded-md transition-colors">Ιστορία</a>
-                <a href="#menu" class="block px-3 py-3 text-lg font-medium text-gray-700 hover:text-olive hover:bg-gray-50 rounded-md transition-colors">Μενού</a>
-                <a href="#location" class="block px-3 py-3 text-lg font-medium text-gray-700 hover:text-olive hover:bg-gray-50 rounded-md transition-colors">Τοποθεσία</a>
+
+        <!-- Main Header -->
+        <header class="w-full bg-white/95 backdrop-blur-sm transition-all duration-300 shadow-sm flex flex-col" id="main-header">
+            <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <!-- Logo -->
+                    <div class="flex-shrink-0">
+                        <a href="#" class="font-serif text-3xl font-bold text-olive">Μενιές</a>
+                    </div>
+                    
+                    <!-- Desktop Nav -->
+                    <div class="hidden lg:flex space-x-8 items-center section-nav">
+                        <a href="#history" class="nav-link text-gray-700 hover:text-olive transition-colors font-medium">Ιστορία</a>
+                        <a href="#menu" class="nav-link text-gray-700 hover:text-olive transition-colors font-medium">Μενού</a>
+                        <a href="#gallery" class="nav-link text-gray-700 hover:text-olive transition-colors font-medium">Φωτογραφίες</a>
+                        <a href="#reviews" class="nav-link text-gray-700 hover:text-olive transition-colors font-medium">Κριτικές</a>
+                        <a href="#contact" class="nav-link text-gray-700 hover:text-olive transition-colors font-medium">Επικοινωνία</a>
+                        <a href="#location" class="nav-link text-gray-700 hover:text-olive transition-colors font-medium">Τοποθεσία</a>
+                    </div>
+
+                    <!-- Right Actions & CTA -->
+                    <div class="hidden lg:flex items-center space-x-6">
+                        <!-- Language Switcher -->
+                        <div class="text-sm font-medium text-gray-600 border border-gray-200 rounded-full px-3 py-1 flex items-center space-x-1 cursor-pointer hover:border-olive transition-colors">
+                            <span class="text-olive font-bold">ΕΛ</span>
+                            <span class="text-gray-400">|</span>
+                            <span class="hover:text-olive transition-colors">EN</span>
+                        </div>
+                        
+                        <!-- Book CTA -->
+                        <a href="#contact" class="bg-olive hover:bg-olive-light text-white rounded-full px-6 py-2.5 transition-colors duration-300 font-medium shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                            Κράτηση
+                        </a>
+                    </div>
+
+                    <!-- Mobile menu button -->
+                    <div class="lg:hidden flex items-center gap-4">
+                        <a href="tel:+302821000000" class="bg-olive text-white rounded-full p-2 w-9 h-9 flex items-center justify-center">
+                            <i class="fas fa-phone"></i>
+                        </a>
+                        <button id="mobile-menu-button" class="text-gray-700 hover:text-olive focus:outline-none p-2" aria-label="Toggle Menu">
+                            <i class="fas fa-bars text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
             </div>
-        </div>
-    </header>
+            
+            <!-- Progress Bar (below Nav content) -->
+            <div class="w-full h-1 bg-gray-200 mt-auto">
+                <div id="progress-bar" class="h-full bg-olive w-0"></div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden absolute top-auto w-full bg-white border-t border-gray-100 shadow-lg pb-6 pt-2 z-40">
+                <div class="px-4 space-y-2 sm:px-6">
+                    <a href="#history" class="block px-3 py-3 text-lg font-medium text-gray-700 hover:text-olive hover:bg-gray-50 rounded-md transition-colors">Ιστορία</a>
+                    <a href="#menu" class="block px-3 py-3 text-lg font-medium text-gray-700 hover:text-olive hover:bg-gray-50 rounded-md transition-colors">Μενού</a>
+                    <a href="#gallery" class="block px-3 py-3 text-lg font-medium text-gray-700 hover:text-olive hover:bg-gray-50 rounded-md transition-colors">Φωτογραφίες</a>
+                    <a href="#reviews" class="block px-3 py-3 text-lg font-medium text-gray-700 hover:text-olive hover:bg-gray-50 rounded-md transition-colors">Κριτικές</a>
+                    <a href="#contact" class="block px-3 py-3 text-lg font-medium text-gray-700 hover:text-olive hover:bg-gray-50 rounded-md transition-colors">Επικοινωνία</a>
+                    <a href="#location" class="block px-3 py-3 text-lg font-medium text-gray-700 hover:text-olive hover:bg-gray-50 rounded-md transition-colors">Τοποθεσία</a>
+                    <div class="divider pt-2 border-t border-gray-100">
+                        <button class="w-full text-center py-2 text-olive font-bold">ΕΛ / EN</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+    </div>
 
     <!-- Hero Section -->
-    <section class="relative h-screen flex items-center justify-center pt-20">
-        <!-- Background Image -->
-        <div class="absolute inset-0 z-0 bg-stone-900">
-            <img src="https://images.unsplash.com/photo-1574044996919-4cb3ced1f34a?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-60" alt="Crete Beach at Rodopou">
+    <section id="hero" class="relative h-screen flex items-center justify-center pt-32">
+        <!-- Background Image (Village Square / Local Vibes Placeholder) -->
+        <div class="absolute inset-0 z-0">
+            <img src="menies%20photo/31.webp" class="w-full h-full object-cover" alt="Μενιές - Κεντρική Φωτογραφία">
+            <!-- Σκοτεινό overlay για ευανάγνωστο κείμενο -->
+            <div class="absolute inset-0 bg-black/60"></div>
         </div>
         
-        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto reveal active">
             <h1 class="font-serif text-5xl md:text-7xl text-white font-bold mb-6 tracking-wide drop-shadow-lg">Μενιές | Μεζεδοπωλείο στο Ροδωπού</h1>
             <p class="text-xl md:text-2xl text-gray-100 mb-12 font-light max-w-2xl mx-auto drop-shadow-md">Η αυθεντική γεύση της Κρήτης, στον δρόμο για την αρχαία Δίκτυννα.</p>
-            <a href="#location" class="inline-block bg-olive hover:bg-olive-light text-white font-medium py-4 px-10 rounded-full transition-all duration-300 transform hover:scale-105 hover:shadow-xl shadow-lg text-lg ring-2 ring-olive/50 ring-offset-2 ring-offset-transparent">
-                Βρείτε μας στον Χάρτη
+            <a href="#contact" class="inline-block bg-olive hover:bg-olive-light text-white font-medium py-4 px-10 rounded-full transition-all duration-300 transform hover:scale-105 hover:shadow-xl shadow-lg text-lg ring-2 ring-olive/50 ring-offset-2 ring-offset-transparent">
+                Κάντε Κράτηση Σήμερα
             </a>
         </div>
     </section>
 
     <!-- Story Section -->
-    <section id="history" class="py-24 md:py-32 bg-white">
+    <section id="history" class="py-24 md:py-32 bg-white scroll-section">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center gap-16">
+            <div class="flex flex-col md:flex-row items-center gap-16 reveal">
                 <div class="w-full md:w-1/2 space-y-8">
                     <h2 class="font-serif text-4xl md:text-5xl text-gray-900 font-bold leading-tight">Εκεί που η Ιστορία συναντά την <span class="text-olive block mt-2">Παράδοση.</span></h2>
                     <p class="text-lg text-gray-600 leading-relaxed font-light">
@@ -103,7 +205,8 @@
                 </div>
                 <div class="w-full md:w-1/2">
                     <div class="relative rounded-2xl overflow-hidden shadow-2xl">
-                        <img src="https://images.unsplash.com/photo-1544025162-811c754094be?q=80&w=2069&auto=format&fit=crop" alt="Traditional Greek Food" class="w-full h-[500px] md:h-[600px] object-cover transition-transform duration-700 hover:scale-105">
+                        <!-- Traditional greek food -->
+                        <img src="menies%20photo/19.webp" alt="Traditional Greek Food" class="w-full h-[500px] md:h-[600px] object-cover transition-transform duration-700 hover:scale-105">
                     </div>
                 </div>
             </div>
@@ -111,9 +214,9 @@
     </section>
 
     <!-- Menu Teaser Section -->
-    <section id="menu" class="py-24 md:py-32 bg-gray-50 border-y border-gray-100">
+    <section id="menu" class="py-24 md:py-32 bg-gray-50 border-y border-gray-100 scroll-section">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-16 space-y-6">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-6 reveal">
                 <h2 class="font-serif text-4xl md:text-5xl text-gray-900 font-bold">Γεύσεις από τον Τόπο μας</h2>
                 <div class="w-24 h-1 bg-olive mx-auto rounded-full"></div>
                 <p class="text-lg text-gray-600 leading-relaxed font-light">
@@ -121,19 +224,19 @@
                 </p>
             </div>
             
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 reveal" style="transition-delay: 200ms;">
                 <!-- Dish 1 -->
-                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group">
-                    <div class="overflow-hidden h-72">
-                        <img src="https://images.unsplash.com/photo-1621510492476-6ee1efea2048?q=80&w=2070&auto=format&fit=crop" alt="Local Cheese" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group cursor-pointer">
+                    <div class="overflow-hidden h-72 relative">
+                        <img src="menies%20photo/18.webp" alt="Ντόπια Τυριά" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                     </div>
-                    <div class="p-8">
+                    <div class="p-8 relative z-10 bg-white">
                         <h3 class="font-serif text-2xl font-bold mb-3 text-gray-900 group-hover:text-olive transition-colors">Ντόπια Τυριά</h3>
                         <p class="text-gray-600 font-light">Επιλεγμένα τυριά από ντόπιους παραγωγούς του νομού.</p>
                     </div>
                 </div>
                 <!-- Dish 2 -->
-                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group">
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group cursor-pointer">
                     <div class="overflow-hidden h-72">
                         <img src="https://images.unsplash.com/photo-1543362906-acfc16c67564?q=80&w=2065&auto=format&fit=crop" alt="Traditional Meze" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                     </div>
@@ -143,7 +246,7 @@
                     </div>
                 </div>
                 <!-- Dish 3 -->
-                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group">
+                <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 group cursor-pointer">
                     <div class="overflow-hidden h-72">
                         <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?q=80&w=2026&auto=format&fit=crop" alt="Meat dish" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
                     </div>
@@ -156,9 +259,122 @@
         </div>
     </section>
 
-    <!-- Contact & Location Section -->
-    <section id="location" class="py-24 md:py-32 bg-white">
+    <!-- Photo Gallery Section -->
+    <section id="gallery" class="py-24 bg-white scroll-section">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-6 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-gray-900 font-bold">Φωτογραφίες</h2>
+                <div class="w-24 h-1 bg-olive mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 reveal">
+                <div class="overflow-hidden rounded-xl h-48 md:h-64 shadow-sm group">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Gallery image">
+                </div>
+                <div class="overflow-hidden rounded-xl h-48 md:h-64 shadow-sm group">
+                    <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Gallery image">
+                </div>
+                <div class="overflow-hidden rounded-xl h-48 md:h-64 shadow-sm group">
+                    <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Gallery image">
+                </div>
+                <div class="overflow-hidden rounded-xl h-48 md:h-64 shadow-sm group">
+                    <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Gallery image">
+                </div>
+            </div>
+            <div class="mt-8 text-center reveal">
+                <a href="#" class="inline-block border-2 border-olive text-olive font-medium px-8 py-3 rounded-full hover:bg-olive hover:text-white transition-colors duration-300">Δείτε Περισσότερα</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-24 md:py-32 bg-gray-50 border-t border-gray-100 scroll-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-6 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl text-gray-900 font-bold">Τι λένε οι πελάτες μας</h2>
+                <div class="w-24 h-1 bg-olive mx-auto rounded-full"></div>
+                <p class="text-lg text-gray-600 leading-relaxed font-light">Η μεγαλύτερη ικανοποίηση για εμάς είναι τα χαμόγελα και τα καλά σας λόγια.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+                <!-- Review 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg transition-shadow relative">
+                    <i class="fas fa-quote-left text-olive/20 text-4xl absolute top-6 left-6"></i>
+                    <div class="relative z-10 pt-4">
+                        <div class="flex text-yellow-400 mb-4 text-sm">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-700 font-light italic mb-6">"Εξαιρετικό φαγητό, ό,τι πρέπει μετά από τη ζέστη και το μπάνιο στις Μενιές. Το απάκι και η σαλάτα τους ήταν ανεπανάληπτα!"</p>
+                        <h4 class="font-bold text-gray-900">- Μαρία Κ.</h4>
+                    </div>
+                </div>
+                <!-- Review 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg transition-shadow relative">
+                    <i class="fas fa-quote-left text-olive/20 text-4xl absolute top-6 left-6"></i>
+                    <div class="relative z-10 pt-4">
+                        <div class="flex text-yellow-400 mb-4 text-sm">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-700 font-light italic mb-6">"Πολύ όμορφος χώρος, με δροσερή ατμόσφαιρα. Φιλόξενοι άνθρωποι που αγαπούν αυτό που κάνουν. Θα ξαναρθούμε σίγουρα."</p>
+                        <h4 class="font-bold text-gray-900">- Γιάννης Π.</h4>
+                    </div>
+                </div>
+                <!-- Review 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-lg transition-shadow relative">
+                    <i class="fas fa-quote-left text-olive/20 text-4xl absolute top-6 left-6"></i>
+                    <div class="relative z-10 pt-4">
+                        <div class="flex text-yellow-400 mb-4 text-sm">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-700 font-light italic mb-6">"Perfect stop on our way back from Diktynna. Fresh local ingredients and lovely owner. Highly recommended!"</p>
+                        <h4 class="font-bold text-gray-900">- Sarah T.</h4>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Reviews CTAs -->
+            <div class="mt-16 flex flex-col sm:flex-row justify-center gap-4 reveal">
+                <a href="#" class="px-8 py-4 bg-olive text-white font-medium text-center rounded-xl shadow-md hover:bg-olive-light transition-all transform hover:-translate-y-1">Διαβάστε Κριτικές</a>
+                <a href="#" class="px-8 py-4 border-2 border-olive text-olive font-medium text-center rounded-xl hover:bg-olive hover:text-white transition-all transform hover:-translate-y-1">Γράψτε μια κριτική</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section id="contact" class="py-24 md:py-32 bg-white scroll-section">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-16 reveal">
+                <div class="w-full lg:w-1/2 space-y-8">
+                    <h2 class="font-serif text-4xl md:text-5xl text-gray-900 font-bold mb-6">Επικοινωνήστε μαζί μας</h2>
+                    <div class="w-24 h-1 bg-sea-blue rounded-full mb-8"></div>
+                    <p class="text-lg text-gray-600 font-light">Έχετε κάποια απορία ή θέλετε να κάνετε μια κράτηση; Συμπληρώστε τη φόρμα και θα σας απαντήσουμε το συντομότερο δυνατό.</p>
+                </div>
+                <div class="w-full lg:w-1/2">
+                    <form class="bg-gray-50 p-8 rounded-3xl shadow-md border border-gray-100 space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2" for="name">Όνομα</label>
+                                <input type="text" id="name" class="w-full px-5 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-olive focus:border-transparent transition-all" placeholder="Το όνομά σας">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2" for="email">E-mail</label>
+                                <input type="email" id="email" class="w-full px-5 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-olive focus:border-transparent transition-all" placeholder="Το e-mail σας">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2" for="message">Μήνυμα</label>
+                            <textarea id="message" rows="4" class="w-full px-5 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-olive focus:border-transparent transition-all" placeholder="Το μήνυμά σας..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-olive hover:bg-olive-light text-white font-medium py-4 px-8 rounded-xl transition-all duration-300 transform hover:-translate-y-1 hover:shadow-lg">Αποστολή Μηνύματος</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="py-24 md:py-32 bg-gray-50 scroll-section border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
             <div class="flex flex-col lg:flex-row gap-16 items-center">
                 <div class="w-full lg:w-5/12 space-y-10">
                     <div>
@@ -221,46 +437,75 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-16">
+    <footer class="bg-gray-900 text-white pt-16 pb-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
-                <div class="text-center md:text-left">
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-start gap-12 border-b border-gray-800 pb-12">
+                <!-- Brand Info -->
+                <div class="text-center md:text-left flex-1 border-r-0 md:border-r border-gray-800 md:pr-8">
                     <a href="#" class="font-serif text-3xl font-bold text-white tracking-wide">Μενιές</a>
-                    <p class="text-gray-400 mt-3 font-light text-lg">Μεζεδοπωλείο στο Ροδωπού Χανίων</p>
+                    <p class="text-gray-400 mt-3 font-light text-lg">Το αυθεντικό Μεζεδοπωλείο στο Ροδωπού Χανίων. Η ιδανική στάση σας για παραδοσιακές κρητικές γεύσεις.</p>
                 </div>
                 
-                <div class="flex space-x-5">
-                    <a href="#" class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center hover:bg-olive transition-colors text-xl">
-                        <i class="fab fa-facebook-f"></i>
-                    </a>
-                    <a href="#" class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center hover:bg-olive transition-colors text-xl">
-                        <i class="fab fa-instagram"></i>
-                    </a>
-                    <a href="#" class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center hover:bg-olive transition-colors text-xl">
-                        <i class="fab fa-tripadvisor"></i>
-                    </a>
+                <!-- Footer Menu Links -->
+                <div class="flex-1 text-center">
+                    <h4 class="text-lg font-bold mb-4 font-serif border-b border-olive pb-2 inline-block">Γρήγορη Πλοήγηση</h4>
+                    <ul class="space-y-3 font-medium">
+                        <li><a href="#hero" class="text-gray-400 hover:text-white transition-colors">Αρχική</a></li>
+                        <li><a href="#history" class="text-gray-400 hover:text-white transition-colors">Ιστορία</a></li>
+                        <li><a href="#menu" class="text-gray-400 hover:text-white transition-colors">Μενού</a></li>
+                        <li><a href="#gallery" class="text-gray-400 hover:text-white transition-colors">Φωτογραφίες</a></li>
+                        <li><a href="#reviews" class="text-gray-400 hover:text-white transition-colors">Κριτικές</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition-colors">Επικοινωνία & Τοποθεσία</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Socials & Extra -->
+                <div class="flex flex-col items-center md:items-end flex-1 pl-0 md:pl-8">
+                    <h4 class="text-lg font-bold mb-4 font-serif">Ακολουθήστε μας</h4>
+                    <div class="flex space-x-4 mb-6">
+                        <a href="#" class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center hover:bg-olive transition-colors text-xl">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center hover:bg-olive transition-colors text-xl">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full bg-gray-800 flex items-center justify-center hover:bg-olive transition-colors text-xl">
+                            <i class="fab fa-tripadvisor"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
             
-            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500 font-light">
+            <div class="pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500 font-light mb-8">
                 <p>&copy; 2026 Μενιές Μεζεδοπωλείο. Με την επιφύλαξη παντός δικαιώματος.</p>
                 <div class="flex space-x-6 mt-4 md:mt-0">
                     <a href="#" class="hover:text-white transition-colors">Όροι Χρήσης</a>
                     <a href="#" class="hover:text-white transition-colors">Πολιτική Απορρήτου</a>
                 </div>
             </div>
+            
+            <!-- Credits section -->
+            <div class="pt-6 border-t border-gray-800/50 text-center w-full">
+                <p class="text-xs text-gray-500 tracking-wider">
+                    POWERED BY <a href="#" class="text-gray-400 font-bold hover:text-olive transition-colors">WEB HOST PRO AIGIALEIA</a>
+                </p>
+            </div>
         </div>
     </footer>
 
-    <!-- JavaScript for Mobile Menu & Sticky Header -->
+    <!-- Back to top button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-olive hover:bg-olive-light text-white w-12 h-12 rounded-full shadow-2xl opacity-0 invisible transition-all duration-300 transform hover:-translate-y-2 z-50 flex items-center justify-center text-xl cursor-pointer" aria-label="Go to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Essential Scripts -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            /* 1. Mobile Menu Toggle */
             const btn = document.getElementById('mobile-menu-button');
             const menu = document.getElementById('mobile-menu');
-            const header = document.getElementById('header');
             const menuLinks = menu.querySelectorAll('a');
 
-            // Toggle mobile menu
             btn.addEventListener('click', () => {
                 menu.classList.toggle('hidden');
                 const icon = btn.querySelector('i');
@@ -273,7 +518,6 @@
                 }
             });
 
-            // Close mobile menu when a link is clicked
             menuLinks.forEach(link => {
                 link.addEventListener('click', () => {
                     menu.classList.add('hidden');
@@ -283,15 +527,87 @@
                 });
             });
 
-            // Sticky header shadow change on scroll
+            /* 2. Scroll Events: header shadow, progress bar & back-to-top reveal */
+            const mainHeader = document.getElementById('main-header');
+            const progressBar = document.getElementById('progress-bar');
+            const backToTopBtn = document.getElementById('back-to-top');
+
             window.addEventListener('scroll', () => {
-                if (window.scrollY > 10) {
-                    header.classList.add('shadow-sm');
-                    header.classList.replace('bg-white/95', 'bg-white');
-                } else {
-                    header.classList.remove('shadow-sm');
-                    header.classList.replace('bg-white', 'bg-white/95');
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                
+                // Update Progress bar
+                if (progressBar) {
+                    progressBar.style.width = scrolled + "%";
                 }
+
+                // Sticky main header shadow
+                if (window.scrollY > 10) {
+                    mainHeader.classList.add('shadow-sm');
+                } else {
+                    mainHeader.classList.remove('shadow-sm');
+                }
+                
+                // Show/Hide back to top button
+                if (winScroll > 400) {
+                    backToTopBtn.classList.add('show-btn');
+                } else {
+                    backToTopBtn.classList.remove('show-btn');
+                }
+            });
+            
+            // Back to top click functionality
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            /* 3. Intersection Observer for Scroll Animations */
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Optional: stop observing once animated
+                        // observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => {
+                observer.observe(el);
+            });
+
+            /* 4. Active Nav Link (Scrollspy) */
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('.section-nav .nav-link');
+
+            window.addEventListener('scroll', () => {
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    // Check if scrolled past the section top 
+                    if (scrollY >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('href') === `#${current}`) {
+                        item.classList.add('active');
+                    }
+                });
             });
         });
     </script>
